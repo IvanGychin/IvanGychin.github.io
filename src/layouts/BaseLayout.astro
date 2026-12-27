@@ -1,0 +1,43 @@
+
+---
+import '../styles/global.css';
+
+const {
+  title = 'Иван Гычин',
+  description = 'Авторское пространство Ивана Гычина'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#111111" />
+    <title>{title}</title>
+  </head>
+
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="wordmark" href="/">ИВАН ГЫЧИН<span>®</span></a>
+
+        <nav aria-label="Основная навигация">
+          <a href="/about/">Об авторе</a>
+          <a href="/contacts/">Контакты</a>
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <span>© ИВАН ГЫЧИН</span>
+        <span>АВТОРСКОЕ ПРОСТРАНСТВО</span>
+        <span>2026—2027</span>
+      </footer>
+    </div>
+  </body>
+</html>
