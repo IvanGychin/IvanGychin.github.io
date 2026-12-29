@@ -13,6 +13,9 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/anton": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/manrope": "^6.0.0",
     "astro": "^7.5.3"
   }
 }
