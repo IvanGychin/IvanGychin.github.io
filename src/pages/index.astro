@@ -1,300 +1,41 @@
-
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Иван Гычин — авторское пространство">
-
-  <section class="hero-grid">
-
-    <article class="hero-card">
-      <div class="hero-meta">
-        <span>АВТОРСКИЙ САЙТ</span>
-        <span>№ 001 / 2026</span>
-      </div>
-
-      <div class="hero-title">
-        <h1>ИВАН</h1>
-        <h1 class="surname">ГЫЧИН<span>.</span></h1>
-      </div>
-
-      <div class="hero-bottom">
-        <p>ТЕКСТЫ. ПРОЕКТЫ.<br />ПРОЧИЕ ЗАТЕИ.</p>
-        <span class="hero-symbol">Я</span>
-      </div>
-    </article>
-
-    <div class="side-column">
-
-      <article class="desk-card">
-        <div class="card-meta">
-          <span>АВТОРСКИЕ ЗАПИСИ / 001</span>
-          <span>28.12.26</span>
-        </div>
-
-        <div class="desk-content">
-          <span class="desk-label">НА СТОЛЕ</span>
-          <h2>Что<br />происходит?</h2>
-          <p>
-            Здесь будут появляться записи о текущей работе,
-            новых замыслах, проектах и творческих планах.
-          </p>
-        </div>
-
-        <div class="desk-footer">
-          <span>РАБОЧАЯ ХРОНИКА</span>
-          <span>01 / ∞</span>
-        </div>
-      </article>
-
-      <nav class="archive-card" aria-label="Разделы сайта">
-        <a href="/chistovoe/" class="archive-link">
-          <span>01</span>
-          <strong>ЧИСТОВОЕ</strong>
-          <b>↗</b>
-        </a>
-
-        <a href="/chernovoe/" class="archive-link">
-          <span>02</span>
-          <strong>ЧЕРНОВОЕ</strong>
-          <b>↗</b>
-        </a>
-
-        <a href="/projects/" class="archive-link">
-          <span>03</span>
-          <strong>ДРУГИЕ ПРОЕКТЫ</strong>
-          <b>↗</b>
-        </a>
-      </nav>
-
-    </div>
-  </section>
-
+  <nav class="archive-links" aria-label="Разделы сайта">
+    <a href="/chistovoe/">ЧИСТОВОЕ</a>
+    <a href="/chernovoe/">ЧЕРНОВОЕ</a>
+    <a href="/projects/">ДРУГИЕ ПРОЕКТЫ</a>
+  </nav>
 </BaseLayout>
 
 <style>
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  gap: 20px;
-  padding: 28px 0 65px;
-}
-
-.hero-card {
-  min-height: 590px;
-  padding: 30px;
-  border-radius: 30px;
-  background: var(--burgundy);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-}
-
-.hero-meta,
-.hero-bottom,
-.card-meta,
-.desk-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  font: 10px var(--mono);
-  letter-spacing: .05em;
-}
-
-.hero-meta,
-.hero-bottom {
-  color: var(--cream);
-}
-
-.hero-title {
-  margin: auto 0;
-}
-
-.hero-title h1 {
-  font-family: var(--display);
-  font-size: clamp(90px, 12vw, 170px);
-  line-height: .87;
-  letter-spacing: -.025em;
-  margin: 0;
-  color: var(--cream);
-}
-
-.hero-title .surname {
-  color: var(--bg);
-}
-
-.hero-title .surname span {
-  color: var(--cream);
-}
-
-.hero-bottom {
-  align-items: end;
-}
-
-.hero-bottom p {
-  line-height: 1.7;
-  margin: 0;
-}
-
-.hero-symbol {
-  font: 100px/.8 var(--display);
-  opacity: .8;
-}
-
-.side-column {
-  display: grid;
-  grid-template-rows: 1.1fr .9fr;
-  gap: 20px;
-  min-height: 590px;
-}
-
-.desk-card {
-  background: var(--surface);
-  border-radius: 30px;
-  padding: 26px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.card-meta,
-.desk-footer {
-  color: var(--muted);
-  font-size: 9px;
-}
-
-.desk-content {
-  padding: 20px 0;
-}
-
-.desk-label {
-  font: 10px var(--mono);
-  letter-spacing: .1em;
-  color: #b98285;
-}
-
-.desk-content h2 {
-  font: 60px/.92 var(--display);
-  margin: 20px 0;
-  color: var(--cream);
-}
-
-.desk-content p {
-  font-size: 13px;
-  line-height: 1.8;
-  color: var(--muted);
-  max-width: 350px;
-  margin: 0;
-}
-
-.desk-footer {
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
-}
-
-.archive-card {
-  background: var(--surface);
-  border-radius: 30px;
-  padding: 15px 26px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.archive-link {
-  display: grid;
-  grid-template-columns: 38px 1fr 25px;
-  align-items: center;
-  gap: 12px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
-  transition: padding .2s, color .2s;
-}
-
-.archive-link:last-child {
-  border-bottom: none;
-}
-
-.archive-link:hover {
-  padding-left: 8px;
-}
-
-.archive-link span {
-  color: var(--muted);
-  font: 10px var(--mono);
-}
-
-.archive-link strong {
-  font: 32px/.95 var(--display);
-  color: var(--cream);
-}
-
-.archive-link b {
-  color: var(--burgundy-light);
-  font-size: 22px;
-  font-weight: 400;
-  text-align: right;
-}
-
-@media (max-width: 900px) {
-  .hero-title h1 {
-    font-size: clamp(75px, 10vw, 120px);
+  .archive-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 36px 0;
   }
-
-  .desk-content h2 {
-    font-size: 48px;
+  .archive-links a {
+    color: var(--burgundy);
+    font: 400 20px/1.5 var(--mono);
+    letter-spacing: 0.07em;
+    text-decoration: none;
   }
-
-  .archive-link strong {
-    font-size: 27px;
+  .archive-links a:hover,
+  .archive-links a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: #b66b72;
   }
-}
-
-@media (max-width: 650px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    padding-top: 18px;
-    gap: 14px;
+  @media (max-width: 700px) {
+    .archive-links {
+      padding: 28px 0;
+    }
+    .archive-links a {
+      font-size: 18px;
+    }
   }
-
-  .hero-card {
-    min-height: 420px;
-    padding: 23px;
-    border-radius: 23px;
-  }
-
-  .hero-title h1 {
-    font-size: clamp(88px, 20vw, 135px);
-  }
-
-  .side-column {
-    min-height: auto;
-    grid-template-rows: auto auto;
-    gap: 14px;
-  }
-
-  .desk-card,
-  .archive-card {
-    border-radius: 23px;
-    padding: 23px;
-  }
-
-  .desk-card {
-    min-height: 280px;
-  }
-
-  .desk-content h2 {
-    font-size: 54px;
-  }
-
-  .archive-link {
-    padding: 20px 0;
-  }
-
-  .archive-link strong {
-    font-size: 29px;
-  }
-}
 </style>

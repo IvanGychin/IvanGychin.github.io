@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg: #111111;
+  --bg: #000000;
   --surface: #201f1e;
   --surface-hover: #292725;
   --burgundy: #792e35;
@@ -52,6 +52,14 @@ button {
 .site-shell {
   width: min(1440px, calc(100% - 64px));
   margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-shell > main {
+  flex: 1;
 }
 
 .site-header {
@@ -111,6 +119,9 @@ button {
 
   .site-header {
     min-height: 76px;
+    flex-wrap: wrap;
+    padding: 14px 0;
+    gap: 12px;
   }
 
   .site-header nav {
